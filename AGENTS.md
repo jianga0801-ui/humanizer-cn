@@ -10,7 +10,7 @@ humanizer-cn 是一个纯 Markdown 的 agent skill，没有构建步骤。`SKILL
 
 ## 关键文件
 
-- `SKILL.md` —— 提示词本体。含 YAML 元数据、两条铁律、成因说明、按强弱分级并连续编号的 32 个模式。
+- `SKILL.md` —— 提示词本体。含 YAML 元数据、两条铁律、成因说明、按强弱分级并连续编号的 33 个模式。
 - `eval.md` —— 改写后的逐项自检清单。反编造检查放在第一位。
 - `README.md` —— 安装、用法、模式概览、版本历史。
 - `.claude-plugin/plugin.json`、`marketplace.json` —— Claude 插件与市场清单。
