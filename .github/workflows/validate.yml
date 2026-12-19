@@ -17,4 +17,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check package files
-        run: python3 scripts/validate-package.py
+        run: |
+          python3 scripts/validate-package.py
+          python3 scripts/check-prose.py --self-test
