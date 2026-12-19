@@ -16,6 +16,7 @@ humanizer-cn 是一个纯 Markdown 的 agent skill，没有构建步骤。`SKILL
 - `.claude-plugin/plugin.json`、`marketplace.json` —— Claude 插件与市场清单。
 - `agents/openai.yaml` —— OpenAI 兼容 agent 的显示名与默认提示。
 - `scripts/validate-package.py` —— 打包自洽性校验。
+- `scripts/check-prose.py` —— 轻量级中文成稿 AI 线索扫描器（仅作提醒，支持 `--self-test`）。
 
 ## 修改规则
 
