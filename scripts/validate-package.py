@@ -20,6 +20,7 @@ def read_package_file(path: Path) -> str:
 
 SKILL_PATH = ROOT / "SKILL.md"
 SKILL = read_package_file(SKILL_PATH)
+EVAL = read_package_file(ROOT / "eval.md")
 README = read_package_file(ROOT / "README.md")
 try:
     PLUGIN = json.loads(read_package_file(ROOT / ".claude-plugin" / "plugin.json"))
@@ -72,5 +73,12 @@ if pattern_count == 0 or pattern_numbers != list(range(1, pattern_count + 1)):
 # 6. 反编造铁律必须在场（这是 cn 的核心修复，不能被人误删）
 if "不编造" not in SKILL:
     raise SystemExit("SKILL.md 丢失了'不编造'铁律，这是本 skill 的核心，禁止删除")
+
+# 7. SKILL.md 和 eval.md 中的 §N 交叉引用必须在 1..pattern_count 范围内
+for name, content in (("SKILL.md", SKILL), ("eval.md", EVAL)):
+    refs = sorted({int(n) for n in re.findall(r"§([0-9]+)", content)})
+    out_of_range = [n for n in refs if not 1 <= n <= pattern_count]
+    if out_of_range:
+        raise SystemExit(f"{name} 包含越界的模式引用（合法范围 1..{pattern_count}）：{out_of_range}")
 
 print(f"humanizer-cn v{skill_version} 打包校验通过（{pattern_count} 个模式）")
