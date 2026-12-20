@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Humanizer-cn — 去除中文文本里的 AI 写作痕迹">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#F2ECE1"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E6DEC8" stroke-width="0.7" opacity="0.55"/>
+    </pattern>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#2C241E" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Outer paper canvas -->
+  <rect x="0.5" y="0.5" width="1199" height="379" rx="18" fill="url(#bg)" stroke="#E3DACB"/>
+  <rect x="1" y="1" width="1198" height="378" rx="17" fill="url(#grid)"/>
+
+  <!-- Subtle editorial vertical rule -->
+  <line x1="64" y1="42" x2="64" y2="338" stroke="#C4473A" stroke-width="2.5" opacity="0.85"/>
+
+  <!-- Left column: Title & positioning -->
+  <g font-family="system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+    <!-- Kicker -->
+    <text x="92" y="84" font-size="13" font-weight="600" letter-spacing="2.4" fill="#C4473A">AGENT SKILL · CHINESE PROSE EDITOR</text>
+
+    <!-- Main title -->
+    <text x="92" y="152" font-size="56" font-weight="700" letter-spacing="-1" fill="#1E1C1A">Humanizer-cn</text>
+
+    <!-- Subtitle -->
+    <text x="92" y="198" font-size="21" font-weight="500" fill="#433D37">去除中文文本的 AI 写作痕迹</text>
+    <text x="92" y="232" font-size="16" font-weight="400" fill="#6E655D">保住作者真实声音、体裁语域与全部事实，绝不编造。</text>
+
+    <!-- Feature pills -->
+    <g transform="translate(92, 268)">
+      <rect x="0" y="0" width="112" height="32" rx="16" fill="#FFFFFF" stroke="#DDD3C2"/>
+      <circle cx="18" cy="16" r="4" fill="#C4473A"/>
+      <text x="30" y="21" font-size="13" font-weight="500" fill="#322E2A">不编造事实</text>
+
+      <rect x="124" y="0" width="126" height="32" rx="16" fill="#FFFFFF" stroke="#DDD3C2"/>
+      <circle cx="142" cy="16" r="4" fill="#3E6B5C"/>
+      <text x="154" y="21" font-size="13" font-weight="500" fill="#322E2A">9 类体裁语域</text>
+
+      <rect x="262" y="0" width="128" height="32" rx="16" fill="#FFFFFF" stroke="#DDD3C2"/>
+      <circle cx="280" cy="16" r="4" fill="#5A534C"/>
+      <text x="292" y="21" font-size="13" font-weight="500" fill="#322E2A">33 条分级模式</text>
+    </g>
+  </g>
+
+  <!-- Right column: Editorial proofread card -->
+  <g transform="translate(650, 48)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="490" height="284" rx="14" fill="#FFFFFF" stroke="#E5DDD0"/>
+
+    <!-- Card header bar -->
+    <path d="M 14 0 L 476 0 Q 490 0 490 14 L 490 42 L 0 42 L 0 14 Q 0 0 14 0 Z" fill="#F7F3EC"/>
+    <line x1="0" y1="42" x2="490" y2="42" stroke="#EAE2D6"/>
+    <circle cx="22" cy="21" r="4.5" fill="#D9CFC1"/>
+    <circle cx="38" cy="21" r="4.5" fill="#D9CFC1"/>
+    <circle cx="54" cy="21" r="4.5" fill="#D9CFC1"/>
+    <text x="76" y="25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7C7268">proofread · 正式书面语域锁定</text>
+
+    <!-- Before section -->
+    <g font-family="system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif">
+      <rect x="26" y="62" width="52" height="22" rx="4" fill="#FCECEB"/>
+      <text x="52" y="77" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B83B2E">改写前</text>
+
+      <text x="26" y="109" font-size="14.5" fill="#8C837A" text-decoration="line-through" text-decoration-color="#C4473A">着力打造高效、稳定、安全的全方位数字化赋能体系，</text>
+      <text x="26" y="135" font-size="14.5" fill="#8C837A" text-decoration="line-through" text-decoration-color="#C4473A">为业务高质量发展奠定坚实基础。</text>
+
+      <!-- Divider with badge -->
+      <line x1="26" y1="164" x2="464" y2="164" stroke="#EFE8DC" stroke-dasharray="4 4"/>
+      <rect x="187" y="152" width="116" height="24" rx="12" fill="#FAF7F2" stroke="#E5DDD0"/>
+      <text x="245" y="168" text-anchor="middle" font-size="11.5" fill="#7D7369">去空话 · 不降格</text>
+
+      <!-- After section -->
+      <rect x="26" y="188" width="52" height="22" rx="4" fill="#EAF4EF"/>
+      <text x="52" y="203" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2F6B54">改写后</text>
+
+      <text x="26" y="236" font-size="16" font-weight="600" fill="#1E1C1A">建设稳定、安全的数字化系统，</text>
+      <text x="26" y="262" font-size="16" font-weight="600" fill="#1E1C1A">支撑核心业务运行。</text>
+    </g>
+  </g>
+</svg>
