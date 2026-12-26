@@ -18,7 +18,7 @@ humanizer-cn 是一个纯 Markdown 的 agent skill，没有构建步骤。`SKILL
 - `.claude-plugin/plugin.json`、`marketplace.json` —— Claude 插件与市场清单。
 - `agents/openai.yaml` —— OpenAI 兼容 agent 的显示名与默认提示。
 - `scripts/validate-package.py` —— 打包自洽性校验。
-- `scripts/check-prose.py` —— 轻量级中文成稿 AI 线索扫描器（仅作提醒，支持 `--self-test`）。
+- `scripts/check-prose.py` —— 三合一中文成稿体检器：全量扩展词库/句式扫描、节奏格式数数体检（等长句、句首重复、引号混用、装饰列表、自造引号概念）、以及 `--compare` / `--compare-stdin` 原稿 vs 改稿防编造数字与直接引语逐字对账（支持 `--self-test`）。
 
 ## 修改规则
 
@@ -29,7 +29,7 @@ humanizer-cn 是一个纯 Markdown 的 agent skill，没有构建步骤。`SKILL
 - **反编造红线**：任何新增或修改的"改写后"示例，都**只能使用"改写前"已有的信息**。绝不为了"看起来更具体"而虚构事实、名字、数字、日期、来源，任何示例都不得违反。
 - **体裁语域锁定**：禁止删除或弱化 9 类体裁语域矩阵，也不要在规则或检查清单里把正式文书（方案、简历、报告、公文等）写回"改成大白话"；`references/personal-voice.md` 必须保持仅适用于个人化写作与文学叙事的边界。
 - **默认输出与只检测模式隔离**：粘贴文本默认只返回最终改写稿（自检与评分在内部静默完成），用户显式要求展示修改或打分时再附说明与评分表；只检测模式不改写、不打分、不猜作者归属。改动任一处都要维持这个隔离。
-- **线索扫描脚本**：`scripts/check-prose.py` 仅作线索提醒（默认退出码 `0`），不要自行添加 `SKILL.md` 未写的硬禁令，也不要把冒号或单次破折号一刀切判错；必须持续跳过 YAML、代码块、行内代码、链接 URL 与直接引语。
+- **三合一体检脚本**：`scripts/check-prose.py` 承载全量扩展词表、节奏格式数数体检与原稿/改稿防编造对账，默认退出码 `0`（仅作提醒与核对），不要自行添加与 `SKILL.md` 冲突的硬禁令；词表扫描必须持续跳过 YAML、代码块、行内代码、链接 URL 与直接引语。短文本粘贴（< 600 字）靠 `SKILL.md` 锚点词单轮直出，长文本（≥ 600 字）与文件模式按需调用脚本。
 - **插件清单与 allowed-tools**：与英文 humanizer 不同，cn 保留 `allowed-tools` 声明，改 YAML 时不要误删；`.claude-plugin/plugin.json` 与 `marketplace.json` 不要加回 `$schema` 字段。
 - **历史**：任何行为变化或不明显的修复，都在 `README.md` 版本历史里加一条简短说明。
 - **发布前**：运行 `python3 scripts/validate-package.py` 与 `python3 scripts/check-prose.py --self-test`。
