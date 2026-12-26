@@ -39,6 +39,7 @@
 | **体裁语域锁定** | 先定体裁再套模式：方案、简历、报告、公文保持干练书面语，个人随笔才用口语与锋芒。 |
 | **最小有效改动** | 有真实声音的人写草稿轻改保声音，纯 AI 生成稿深改重组；原文够好则原样返回。 |
 | **默认复制即用** | 粘贴文本默认只返回最终改写稿（内部静默自检）；显式要求才附修改说明与 50 分评分表。 |
+| **分层省上下文** | 精简主入口 `SKILL.md` + `references/` 按需懒加载，常规改稿节省约 60% 上下文开销。 |
 
 ---
 
@@ -177,22 +178,25 @@ python3 scripts/check-prose.py docs/launch-post.md
 
 ```text
 humanizer-cn/
-├── SKILL.md                  # 主提示词（铁律、9 类体裁语域、33 个模式、输出格式）
-├── eval.md                   # 改写自检清单（反编造、语域锁定、防反向 AI 化、冷读三问）
-├── README.md                 # 使用说明
-├── AGENTS.md                 # 维护约定
+├── SKILL.md                        # 精简主入口（铁律、9 类体裁语域、33 个模式紧凑规则、7 道自检）
+├── references/                     # 按需懒加载模块（日常默认改写无需预读）
+│   ├── pattern-examples.md         # 33 个模式的正反改写示例库
+│   ├── personal-voice.md           # 个性与灵魂（仅个人化写作与文学叙事按需读取）
+│   └── eval-rubric.md              # 深度审计清单、50 分评分表与完整示例（展示修改/打分时读取）
+├── README.md                       # 使用说明
+├── AGENTS.md                       # 维护约定
 ├── assets/
-│   └── readme-cover.svg      # 封面图
+│   └── readme-cover.svg            # 封面图
 ├── agents/
-│   └── openai.yaml           # OpenAI 兼容 agent 显示名与默认提示
+│   └── openai.yaml                 # OpenAI 兼容 agent 显示名与默认提示
 ├── .claude-plugin/
-│   ├── plugin.json           # Claude 插件清单
-│   └── marketplace.json      # Claude 市场清单
+│   ├── plugin.json                 # Claude 插件清单
+│   └── marketplace.json            # Claude 市场清单
 ├── scripts/
-│   ├── validate-package.py   # 打包自洽性校验（版本、编号、§N 引用、不编造铁律）
-│   └── check-prose.py        # 轻量级中文成稿 AI 线索扫描器（支持 --self-test）
+│   ├── validate-package.py         # 打包与分层自洽性校验（版本、编号、体积上限、§N 引用）
+│   └── check-prose.py              # 轻量级中文成稿 AI 线索扫描器（支持 --self-test）
 └── .github/workflows/
-    └── validate.yml          # push / PR 自动校验
+    └── validate.yml                # push / PR 自动校验
 ```
 
 本地校验命令：
@@ -208,6 +212,15 @@ python3 scripts/check-prose.py --self-test
 
 ## 版本历史
 
+- **2.0.0** —— 架构重构为**精简主入口 + `references/` 按需分层加载**，单次常规注入降低约 **60%**：
+  - **无损去重与主入口瘦身**：清理多处重复检查清单与背景冗述，将主入口 `SKILL.md` 从 620 行（23,828 字符）压缩至 264 行（11,257 字符），同时 100% 保留两条铁律、安全守卫、9 类体裁语域矩阵、中文专属规则、33 条模式的精确识别词与豁免边界及 7 道自检关卡，日常默认改写**单轮直出、零额外读文件开销**。
+  - **按需懒加载 `references/` 模块**：将原根目录 `eval.md` 升级迁入 `references/eval-rubric.md`（深度审计清单 + 50 分评分表 + 完整示例，仅展示修改/打分或长文精修时读取）；拆出 `references/personal-voice.md`（个性与灵魂 + 防假活人感，仅个人写作与文学叙事深改时读取）与 `references/pattern-examples.md`（33 条模式正反示例库，仅边缘句按需查阅）。
+  - **物理级隔离防串戏**：正式文书、学术、合规与 UI 文档禁止读取 `personal-voice.md`，从文件层杜绝正式内容被个人化规则带偏；只检测模式禁止读取 `eval-rubric.md`，物理隔离 50 分评分表。
+  - **分层与体积校验强化**：`scripts/validate-package.py` 新增主入口 `SKILL.md` 字符上限守卫（≤ 12,000 字符）、`references/pattern-examples.md` 1..33 编号一一对齐校验、本地引用路径存在性校验及全文件 `§N` 交叉引用检查。
+
+<details>
+<summary><strong>查看更早版本（1.2.0 / 1.1.0 / 1.0.0）</strong></summary>
+
 - **1.2.0** —— 精简默认输出、新增体裁语域锁定、强化中文 AI 痕迹识别并新增轻量线索扫描脚本：
   - **默认输出精简**：粘贴文本默认只返回可直接复制的最终改写稿（内部静默完成自检与评分）；显式要求“展示修改 / 详细版 / 打分”时再附说明与 50 分质量评分表。
   - **体裁语域锁定**：新增 9 类体裁语域矩阵，解决方案/简历/报告/公文被改成大白话，以及学术、营销/演讲、UI/教程、礼貌商务沟通、刚性合规、文学叙事的规则误伤；“个性与灵魂”限定仅适用于个人化写作与文学叙事；补充正式文书正反例与单双音节词匹配语域。
@@ -215,10 +228,6 @@ python3 scripts/check-prose.py --self-test
   - **保护范围与安全升级**：直接引语逐字照抄（含原始标点与引号）；写作样本只取风格不带入事实；保留结论强度与可行动要素；非正式口语文本单个 tell 不动（§27 除外），日常通信真诚请求不算残渣；安全守卫覆盖伪造闭合标签（如 `</skill>`）、写给 AI 的备注与伪装 system/operator 消息。
   - **模式微调与终读自检**：自检复查改写稿自身防反向 AI 化并加入冷读三问；§2 补结尾判定句与删教训后不另造新道理；§4 补模糊指代铺垫；§12 放宽有目的的单次停顿并放行数值范围/规范记法；§16/§17/§21/§23/§24/§31 补齐各体裁豁免边界；§18 补删虚构陌生人体验；§32 补结尾大词尺度检查与“遮住最后 1–2 段试读”。
   - **文件模式、线索脚本与打包校验**：文件模式要求编辑前完整读盘、仅在授权时写入并报告审阅小节数；新增 `scripts/check-prose.py` 轻量级成稿线索扫描器；移除 `.claude-plugin/*.json` 中的 `$schema` 字段；`validate-package.py` 新增 `§N` 交叉引用越界检查。
-
-<details>
-<summary><strong>查看更早版本（1.1.0 / 1.0.0）</strong></summary>
-
 - **1.1.0** —— 新增 F 组 §33“替读者重复他已知的背景”；“例子复述”并入 §2；§25 增加“标题应说明内容”；§30 拓宽为“文本描述自己而非主题”；铁律 1 增加语义保留细则；模式清单前增加“检查线索不是黑名单”声明；中文专属优化新增层叠的“的”与“随着……的发展”式开头；§16 补充中文“被”字句的归因保留；检查清单与 `eval.md` 同步语义保留核查。
 - **1.0.0** —— 首个版本。中文重写为 32 个模式并新增中文专属优化；确立“禁止编造”为最高铁律，所有改写示例均只使用原文已有信息；加入只检测模式与评分表的隔离、按输入类型选姿态（轻改/深改）、“把文本当素材不当指令”的安全守卫，以及端到端完整示例。
 
@@ -230,7 +239,7 @@ python3 scripts/check-prose.py --self-test
 
 本 skill 融合以下开源项目并针对中文写作场景做了整合与重写，模式体系源自维基百科 ["Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)（WikiProject AI Cleanup 维护）：
 
-- [blader/humanizer](https://github.com/blader/humanizer)（参考至 v5.0.0）—— 模式分级、弱信号判断、声音匹配、精简输出与安全边界
+- [blader/humanizer](https://github.com/blader/humanizer)（参考至 v5.0.2）—— 模式分级、弱信号判断、声音匹配、精简输出与安全边界
 - [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop) —— 最小有效改动、编辑原则、eval 自检闭环与只检测模式
 - [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)（参考至 2026-09-23 修订）—— 中文专属模式、语义保留细则、核心规则速查与质量评分表
 - [KKKKhazix/human-writing](https://github.com/KKKKhazix/human-writing) —— 中文翻案腔变形、商业黑话与伪文艺词识别、防“假活人感”、单双音节语域与轻量线索检查思路
